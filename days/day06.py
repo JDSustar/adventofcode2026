@@ -35,7 +35,7 @@ def part1(text: str) -> int:
 
 
 def unfold(wires: Wires) -> dict[int, complex]:
-    """Lay the lights out on a grid, with one corner at 0. The orientation is arbitrary."""
+    """Lay the lights out on a grid, with one corner at 0, in no special orientation."""
     corners = [light for light, others in wires.items() if len(others) == 2]
     from_a = distances(wires, corners[0])
     # The opposite corner is the farthest one, so the nearest is along an edge.

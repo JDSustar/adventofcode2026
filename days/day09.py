@@ -85,7 +85,7 @@ class Board:
 
     def tiles(self) -> dict[Position, str]:
         """Every tile that is known or has been deduced."""
-        return {p: min(shapes) for p, shapes in self.options.items() if len(shapes) == 1}
+        return {p: min(opts) for p, opts in self.options.items() if len(opts) == 1}
 
 
 def total_print_time(tiles: dict[Position, str]) -> int:

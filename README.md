@@ -38,3 +38,14 @@ repo, because Advent of Code asks people not to publish them.
 | [9: Peaceful Parlor](notes/day09.md) | ⭐ | ⭐ |
 | [10: Icy Expanse](notes/day10.md) | ⭐ | ⭐ |
 | [11: Sprawling Warehouse](notes/day11.md) | ⭐ | ⭐ |
+| [12: Unfathomable Workshop](notes/day12.md) | ⭐ | ⭐ (no puzzle) |
+
+All 24 stars, with no rejected answers.
+
+## Good places to start a review
+
+- **[Day 7](notes/day07.md)** and **[Day 10](notes/day10.md)**: the first approach
+  was not enough, and the notes say what replaced it and why.
+- **[Day 9](notes/day09.md)** and **[Day 12](notes/day12.md)**: the agent had to
+  interpret the puzzle or rely on something it does not state. The notes explain
+  how each decision was checked.

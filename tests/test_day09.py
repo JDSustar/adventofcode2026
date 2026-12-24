@@ -16,7 +16,7 @@ class Day09Test(unittest.TestCase):
         self.assertEqual(shown, "F--7" "|##|" "L--J")
 
     def test_repair_leaves_out_what_it_cannot_deduce(self):
-        # The middle can be two loops, stacked or side by side. The corners never change.
+        # The middle can be two loops, stacked or side by side. The corners are fixed.
         tiles = repair("....\n....\n....\n....\n")
         self.assertEqual({tiles[p] for p in [(0, 0), (3, 3)]}, {"F", "J"})
         self.assertNotIn((1, 1), tiles)
