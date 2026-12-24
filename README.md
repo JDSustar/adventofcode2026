@@ -1,8 +1,19 @@
 # Advent of Code 2026
 
-Solutions to [Advent of Code 2026](https://adventofcode.com/2026) in Python,
-written by an AI coding agent (Claude Code) as an exercise in hands-off,
-agentic development. Python 3.13, standard library only.
+Solutions to [Advent of Code 2026](https://adventofcode.com/2026) in Python 3.13,
+using only the standard library.
+
+## This was an AI exercise
+
+**AI solved every puzzle here. I did not write any of this code myself.**
+
+I did this to learn how to use an AI coding agent in a hands-off way. I set the
+goal, chose the language, agreed to the ground rules and logged in to Advent of
+Code. The agent, [Claude Code](https://claude.com/claude-code), did the rest: it
+read the puzzles, wrote the code, tests and notes, submitted the answers, and
+committed and pushed each day.
+
+The stars earned for 2026 reflect the AI's work, not my own puzzle solving.
 
 ## Where to look
 
