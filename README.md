@@ -28,3 +28,4 @@ repo, because Advent of Code asks people not to publish them.
 | Day | Part 1 | Part 2 |
 |---|---|---|
 | [1: Dusty Shed](notes/day01.md) | ⭐ | ⭐ |
+| [2: Fulminating Farmland](notes/day02.md) | ⭐ | ⭐ |
