@@ -34,3 +34,4 @@ repo, because Advent of Code asks people not to publish them.
 | [5: Rhythmic Factory](notes/day05.md) | ⭐ | ⭐ |
 | [6: Obscured Airfield](notes/day06.md) | ⭐ | ⭐ |
 | [7: Lava Flows](notes/day07.md) | ⭐ | ⭐ |
+| [8: Word Pass](notes/day08.md) | ⭐ | ⭐ |
