@@ -37,3 +37,4 @@ repo, because Advent of Code asks people not to publish them.
 | [8: Word Pass](notes/day08.md) | ⭐ | ⭐ |
 | [9: Peaceful Parlor](notes/day09.md) | ⭐ | ⭐ |
 | [10: Icy Expanse](notes/day10.md) | ⭐ | ⭐ |
+| [11: Sprawling Warehouse](notes/day11.md) | ⭐ | ⭐ |
