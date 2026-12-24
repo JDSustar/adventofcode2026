@@ -1,0 +1,8 @@
+# Advent of Code asks people not to publish puzzle text or personal inputs.
+inputs/
+puzzles/
+
+__pycache__/
+*.pyc
+.venv/
+.claude/
