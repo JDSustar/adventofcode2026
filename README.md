@@ -30,3 +30,4 @@ repo, because Advent of Code asks people not to publish them.
 | [1: Dusty Shed](notes/day01.md) | ⭐ | ⭐ |
 | [2: Fulminating Farmland](notes/day02.md) | ⭐ | ⭐ |
 | [3: Foggy Forest](notes/day03.md) | ⭐ | ⭐ |
+| [4: Perilous Pier](notes/day04.md) | ⭐ | ⭐ |
