@@ -35,3 +35,4 @@ repo, because Advent of Code asks people not to publish them.
 | [6: Obscured Airfield](notes/day06.md) | ⭐ | ⭐ |
 | [7: Lava Flows](notes/day07.md) | ⭐ | ⭐ |
 | [8: Word Pass](notes/day08.md) | ⭐ | ⭐ |
+| [9: Peaceful Parlor](notes/day09.md) | ⭐ | ⭐ |
