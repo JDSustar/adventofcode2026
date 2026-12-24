@@ -31,3 +31,4 @@ repo, because Advent of Code asks people not to publish them.
 | [2: Fulminating Farmland](notes/day02.md) | ⭐ | ⭐ |
 | [3: Foggy Forest](notes/day03.md) | ⭐ | ⭐ |
 | [4: Perilous Pier](notes/day04.md) | ⭐ | ⭐ |
+| [5: Rhythmic Factory](notes/day05.md) | ⭐ | ⭐ |
