@@ -3,20 +3,12 @@
 from collections import defaultdict
 from itertools import combinations
 
-
-def parse(text: str) -> set[tuple[int, int]]:
-    """Positions of all trees as (row, column)."""
-    return {
-        (r, c)
-        for r, line in enumerate(text.splitlines())
-        for c, char in enumerate(line)
-        if char == "#"
-    }
+from shared.grid import Grid
 
 
 def part1(text: str) -> int:
     """Count grid-aligned squares with a tree on all four corners."""
-    trees = parse(text)
+    trees = set(Grid(text).find("#"))
     columns_by_row = defaultdict(list)
     for r, c in sorted(trees):
         columns_by_row[r].append(c)
@@ -30,7 +22,7 @@ def part1(text: str) -> int:
 
 def part2(text: str) -> int:
     """Count squares at any rotation."""
-    trees = parse(text)
+    trees = set(Grid(text).find("#"))
     count = 0
     for r1, c1 in trees:
         for r2, c2 in trees:

@@ -2,10 +2,7 @@
 
 from collections import deque
 
-Position = tuple[int, int]
-
-UP, DOWN, LEFT, RIGHT = (-1, 0), (1, 0), (0, -1), (0, 1)
-OPPOSITE = {UP: DOWN, DOWN: UP, LEFT: RIGHT, RIGHT: LEFT}
+from shared.grid import DOWN, LEFT, OPPOSITE, RIGHT, UP, Grid, Position
 
 # The directions each tile connects to, and how long a trace takes to print.
 CONNECTS = {
@@ -25,10 +22,10 @@ class Board:
     """The shapes each tile could still be. Each deduction rules some of them out."""
 
     def __init__(self, text: str):
+        self.grid = Grid(text)
         self.options = {
-            (r, c): set(PRINT_TIME) if char == DAMAGED else {char}
-            for r, line in enumerate(text.splitlines())
-            for c, char in enumerate(line)
+            position: set(PRINT_TIME) if char == DAMAGED else {char}
+            for position, char in self.grid.cells.items()
         }
         self.queue = deque(self.options)  # tiles to check against their neighbors
 
@@ -44,16 +41,14 @@ class Board:
         allowed = {shape for shape in shapes if (side in CONNECTS[shape]) in connects}
         if allowed != shapes:
             self.options[position] = allowed
-            self.queue.extend(
-                near for d in OPPOSITE if (near := step(position, d)) in self.options
-            )
+            self.queue.extend(self.grid.neighbors(position))
 
     def match_neighbors(self) -> None:
         """Rule out shapes that disagree with a neighbor, until nothing changes."""
         while self.queue:
             position = self.queue.popleft()
             for side, opposite in OPPOSITE.items():
-                neighbor = step(position, side)
+                neighbor = Grid.step(position, side)
                 self.restrict(position, side, self.may_connect(neighbor, opposite))
 
     def forbid_small_loops(self) -> bool:
@@ -76,13 +71,13 @@ class Board:
             for side in (DOWN, RIGHT):  # looks at each pair of tiles once
                 connects = self.may_connect(position, side)
                 if connects == {True}:
-                    path_of[path(position)] = path(step(position, side))
+                    path_of[path(position)] = path(Grid.step(position, side))
                 elif len(connects) == 2:
                     undecided.append((position, side))
         small_loops = [
             (position, side)
             for position, side in undecided
-            if path(position) == path(step(position, side))
+            if path(position) == path(Grid.step(position, side))
         ]
         for position, side in small_loops:
             self.restrict(position, side, {False})
@@ -91,10 +86,6 @@ class Board:
     def tiles(self) -> dict[Position, str]:
         """Every tile that is known or has been deduced."""
         return {p: min(shapes) for p, shapes in self.options.items() if len(shapes) == 1}
-
-
-def step(position: Position, side: Position) -> Position:
-    return position[0] + side[0], position[1] + side[1]
 
 
 def total_print_time(tiles: dict[Position, str]) -> int:

@@ -1,6 +1,8 @@
 """Day 6: Obscured Airfield - https://adventofcode.com/2026/day/6"""
 
-from collections import defaultdict, deque
+from collections import defaultdict
+
+from shared.search import BreadthFirstSearch
 
 Wires = dict[int, set[int]]
 
@@ -18,14 +20,7 @@ def parse(text: str) -> Wires:
 
 def distances(wires: Wires, start: int) -> dict[int, int]:
     """Number of wires between the start and every light."""
-    found = {start: 0}
-    queue = deque([start])
-    while queue:
-        light = queue.popleft()
-        for other in wires[light] - found.keys():
-            found[other] = found[light] + 1
-            queue.append(other)
-    return found
+    return BreadthFirstSearch(wires.__getitem__).distances(start)
 
 
 def part1(text: str) -> int:
